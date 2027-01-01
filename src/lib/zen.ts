@@ -1,11 +1,11 @@
 "use client";
-// Zen mode: a tool page with everything but the tool hidden. Remembered per tool ("nifkit:zen" holds the slugs),
+// Zen mode: a tool page with everything but the tool hidden. Remembered per tool ("lunder-tools:zen" holds the slugs),
 // applied before paint by the layout's inline script (data-zen on <html>) and styled in globals.css.
 import { track } from "@/lib/analytics";
 import { useCallback, useSyncExternalStore } from "react";
 
-export const ZEN_KEY = "nifkit:zen";
-const EVENT = "nifkit:zen";
+export const ZEN_KEY = "lunder-tools:zen";
+const EVENT = "lunder-tools:zen";
 
 function read(): string[] {
   try {
