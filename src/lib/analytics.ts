@@ -3,7 +3,7 @@
 // text typed into tools or search queries. Off when the visitor opts out in Settings, or the browser sends
 // Global Privacy Control or Do Not Track. Loaded after the page is idle so it never competes with the tools.
 // Analytics IDs come from the build environment (NEXT_PUBLIC_GTM_ID, NEXT_PUBLIC_MIXPANEL_TOKEN; see .env.example).
-// Unset = no analytics at all, so a fork or a local build never reports into the official nifkit.com projects.
+// Unset = no analytics at all, so a fork or a local build never reports into the the upstream Nifkit project.
 // Never on key pages (lib/key-pages.ts: the bring-your-own-key tools and Settings): their security policy only allows
 // the key providers, so GTM and Mixpanel are not loaded there and no events are sent from them.
 import { isKeyPage } from "./key-pages";
@@ -58,7 +58,7 @@ export function currentTool(): string | undefined {
 export function startAnalytics(locale: string) {
   if (started || !analyticsAllowed() || (!GTM_ID && !MIXPANEL_TOKEN)) return;
   started = true;
-  // GTM, standard bootstrap. Ads storage stays denied: Nifkit shows no ads.
+  // GTM, standard bootstrap. Ads storage stays denied: Lunder Tools currently displays no ads.
   const w = window as Window & { gtag?: (...a: unknown[]) => void };
   w.dataLayer = w.dataLayer || [];
   w.gtag = function gtag() {
