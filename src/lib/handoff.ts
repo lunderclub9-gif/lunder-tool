@@ -158,7 +158,7 @@ export function textAsFile(raw: string): File | null {
 // ---- carrying the input to the tool page ------------------------------------------------------------------
 type Pending = { slug: string; files?: File[]; text?: string; at: number };
 let pending: Pending | null = null;
-const TEXT_KEY = "nifkit:handoff";
+const TEXT_KEY = "lunder-tools:handoff";
 
 export function setHandoff(p: Omit<Pending, "at">) {
   pending = { ...p, at: Date.now() };
