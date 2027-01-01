@@ -1,33 +1,58 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 type AdSlotProps = {
   /** Placement key used for reporting and future slot configuration. */
   placement: "home-inline" | "category-inline" | "tool-below";
   /** Exact display/native-banner snippet copied from the approved Adsterra publisher dashboard. */
   code?: string;
-  /** Fixed frame height matching the ad unit generated in Adsterra. */
-  height: number;
+  /** Minimum space reserved for the unit to reduce layout shift. */
+  minHeight: number;
 };
 
 /**
- * An isolated, lazy-loaded display-ad slot.
+ * Optional Adsterra display/native-banner slot.
  *
- * The ad code is supplied only through build-time NEXT_PUBLIC_ADSTERRA_* variables.
- * It is intentionally rendered in a sandboxed iframe so an ad script cannot rewrite
- * the Lunder Tools document or interfere with the tool UI. No slot is rendered until
- * a real publisher code is configured.
+ * Code comes only from build-time NEXT_PUBLIC_ADSTERRA_* variables that the site
+ * owner copies from the approved publisher dashboard. It is never supplied by visitors.
+ * Adsterra's own scripts are loaded in the slot so the provider can render its unit
+ * normally. data-cfasync=false is added to protect them from Cloudflare Rocket Loader.
  */
-export default function AdSlot({ placement, code, height }: AdSlotProps) {
-  const snippet = code?.trim();
-  if (!snippet) return null;
+export default function AdSlot({ placement, code, minHeight }: AdSlotProps) {
+  const mountRef = useRef<HTMLDivElement>(null);
+  const snippet = code?.trim() ?? "";
 
-  const srcDoc = [
-    "<!doctype html>",
-    '<html lang="en"><head><meta charset="utf-8">',
-    '<meta name="viewport" content="width=device-width,initial-scale=1">',
-    "<style>html,body{margin:0;padding:0;width:100%;min-height:100%;overflow:hidden;background:transparent}body{display:flex;align-items:center;justify-content:center}*{box-sizing:border-box}</style>",
-    "</head><body>",
-    snippet,
-    "</body></html>",
-  ].join("");
+  useEffect(() => {
+    const mount = mountRef.current;
+    if (!mount || !snippet) return;
+
+    // Never allow a third-party snippet to use document.write against the host page.
+    if (/\bdocument\s*\.\s*write(?:ln)?\s*\(/i.test(snippet)) {
+      console.error("Adsterra slot blocked: document.write is not allowed in an in-page ad unit.");
+      return;
+    }
+
+    const template = document.createElement("template");
+    template.innerHTML = snippet;
+
+    // Scripts inserted with innerHTML do not execute. Recreate them as real script
+    // elements while preserving the exact official snippet and its execution order.
+    for (const original of Array.from(template.content.querySelectorAll("script"))) {
+      const active = document.createElement("script");
+      for (const attribute of Array.from(original.attributes)) {
+        active.setAttribute(attribute.name, attribute.value);
+      }
+      active.setAttribute("data-cfasync", "false");
+      active.textContent = original.textContent;
+      original.replaceWith(active);
+    }
+
+    mount.replaceChildren(template.content);
+    return () => mount.replaceChildren();
+  }, [snippet]);
+
+  if (!snippet) return null;
 
   return (
     <aside
@@ -35,14 +60,10 @@ export default function AdSlot({ placement, code, height }: AdSlotProps) {
       data-ad-placement={placement}
       className="zen-hide my-8 flex w-full justify-center overflow-hidden"
     >
-      <iframe
-        title="Advertisement"
-        srcDoc={srcDoc}
-        sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
-        referrerPolicy="strict-origin-when-cross-origin"
-        loading="lazy"
-        scrolling="no"
-        style={{ width: "100%", maxWidth: 970, height, border: 0, overflow: "hidden" }}
+      <div
+        ref={mountRef}
+        className="flex w-full max-w-full justify-center overflow-hidden [&_iframe]:max-w-full [&_img]:h-auto [&_img]:max-w-full"
+        style={{ minHeight }}
       />
     </aside>
   );
