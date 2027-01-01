@@ -58,11 +58,11 @@ export default function AdSlot({ placement, code, minHeight }: AdSlotProps) {
     <aside
       aria-label="Advertisement"
       data-ad-placement={placement}
-      className="zen-hide my-8 flex w-full justify-center overflow-hidden"
+      className="zen-hide my-8 flex w-full justify-center"
     >
       <div
         ref={mountRef}
-        className="flex w-full max-w-full justify-center overflow-hidden [&_iframe]:max-w-full [&_img]:h-auto [&_img]:max-w-full"
+        className="w-full max-w-full [&_iframe]:max-w-full [&_img]:h-auto [&_img]:max-w-full"
         style={{ minHeight }}
       />
     </aside>
