@@ -13,7 +13,7 @@ import MARK from "@/lib/brand-mark.json";
 
 /** Most-searched tools, linked from every page (helps people and search engines find them). */
 const POPULAR_TOOLS = ["merge-pdf", "pdf-compress", "pdf-to-word", "jpg-to-pdf", "image-compressor", "remove-background", "qr-code-generator", "word-counter", "prayer-times", "quran"];
-const REPO = "https://github.com/concaption/nifkit";
+const REPO = SITE.repo;
 
 /**
  * Site footer: brand and promise on the start side, every category (with its colour and tool count),
@@ -40,7 +40,6 @@ export default function SiteFooter({ locale, m }: { locale: Locale; m: Messages 
     { href: `/${locale}/settings/`, label: ui.settings },
     { href: `/${locale}/contact/`, label: ui.contact },
     { href: `/${locale}/privacy/`, label: ui.privacy },
-    { href: `/${locale}/sponsor/`, label: ui.becomeSponsor },
     { href: `/${locale}/sitemap/`, label: ui.sitemap },
   ];
   const link = "rounded-md py-1 text-[13px] text-text-secondary transition-colors hover:text-text-primary focus-visible:shadow-focus focus-visible:outline-none touch:py-2";
@@ -122,17 +121,7 @@ export default function SiteFooter({ locale, m }: { locale: Locale; m: Messages 
                 </li>
               ))}
               <li>
-                <a href={SITE.chromeExtension} target="_blank" rel="noopener noreferrer" className={`inline-block ${link}`}>
-                  {ui.chromeExtension}
-                </a>
-              </li>
-              {/* Open the feedback dialog on the right type; on a tool page it is filed against that tool. */}
-              <li>
-                <Feedback variant="link" kind="bug" label={ui.contactBug} className={`inline-block text-start ${link}`} locale={locale} ui={fb} />
-              </li>
-              <li>
-                <Feedback variant="link" kind="idea" label={ui.contactTool} className={`inline-block text-start ${link}`} locale={locale} ui={fb} />
-              </li>
+                </li>
             </ul>
           </nav>
         </div>
