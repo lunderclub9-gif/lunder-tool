@@ -1,9 +1,8 @@
 import { LOCALE_CODES, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { seo } from "@/lib/seo";
-import { Bug, Lightbulb, Heart, MessageSquareText } from "@/components/icons";
-import Feedback, { type Kind } from "@/components/Feedback";
-import { feedbackUi } from "@/lib/feedback-ui";
+import { Github } from "@/components/icons";
+import { SITE } from "@/lib/site";
 
 type P = { params: Promise<{ locale: string }> };
 
