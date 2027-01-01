@@ -1,5 +1,5 @@
 "use client";
-// User preferences for history features, stored only in this browser ("nifkit:prefs").
+// User preferences for history features, stored only in this browser ("lunder-tools:prefs").
 // Read with usePrefs() in components, or getPrefs() anywhere in client code.
 import { useSyncExternalStore } from "react";
 
@@ -16,34 +16,34 @@ export type Prefs = {
 };
 export const DEFAULT_PREFS: Prefs = { recentTools: true, recentFiles: true, keepCopies: false, askSave: false, fileNames: "original", restoreInputs: false };
 
-const KEY = "nifkit:prefs";
-const EVENT = "nifkit:prefs";
+const KEY = "lunder-tools:prefs";
+const EVENT = "lunder-tools:prefs";
 
-/** Every localStorage key Nifkit itself writes (tools may add their own; "erase everything" clears the whole origin). */
+/** Every localStorage key Lunder Tools itself writes (tools may add their own; "erase everything" clears the whole origin). */
 export const KEYS = {
   prefs: KEY,
   theme: "theme",
   palette: "palette",
   recentTools: "toolkit:recent",
-  visits: "nifkit:visits",
+  visits: "lunder-tools:visits",
   recentQueries: "toolkit:recent-queries",
   favourites: "toolkit:favs",
-  recentFiles: "nifkit:recent-files",
-  start: "nifkit:start",
-  startNote: "nifkit:start-note",
-  startTodo: "nifkit:start-todo",
-  startModes: "nifkit:start-modes",
-  startClocks: "nifkit:start-clocks",
-  startCountdowns: "nifkit:start-countdowns",
-  startOneThing: "nifkit:start-onething",
-  focusTimer: "nifkit:focus-timer",
-  focusMix: "nifkit:focus-mix",
-  bookmarks: "nifkit:bookmarks",
-  lastPage: "nifkit:last",
-  lang: "nifkit:lang",
-  saveStrings: "nifkit:save-strings",
+  recentFiles: "lunder-tools:recent-files",
+  start: "lunder-tools:start",
+  startNote: "lunder-tools:start-note",
+  startTodo: "lunder-tools:start-todo",
+  startModes: "lunder-tools:start-modes",
+  startClocks: "lunder-tools:start-clocks",
+  startCountdowns: "lunder-tools:start-countdowns",
+  startOneThing: "lunder-tools:start-onething",
+  focusTimer: "lunder-tools:focus-timer",
+  focusMix: "lunder-tools:focus-mix",
+  bookmarks: "lunder-tools:bookmarks",
+  lastPage: "lunder-tools:last",
+  lang: "lunder-tools:lang",
+  saveStrings: "lunder-tools:save-strings",
 } as const;
-// IndexedDB: "nifkit" (recent file copies) and "nifkit-start" (the Start page background image).
+// IndexedDB: "nifkit" (recent file copies) and "lunder-tools-start" (the Start page background image).
 
 let cache: Prefs | null = null;
 export function getPrefs(): Prefs {
