@@ -46,7 +46,7 @@ The intended host is Cloudflare Pages. The project is designed for a static expo
 - Build command: `pnpm build`
 - Build output directory: `out`
 - Node.js: 22
-- Environment variable: `NIFKIT_BUILD_CPUS=1`
+- Environment variable: `LUNDER_BUILD_CPUS=1`
 
 The build should be validated in GitHub Actions before connecting production hosting. Cloudflare account setup and the final `pages.dev` hostname still need to be confirmed.
 
