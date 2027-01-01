@@ -28,7 +28,7 @@ export default function OfflineShell({ locale, ui, common }: { locale: string; u
       .then((all: Record<string, ToolText>) => {
         const text = all[meta.slug];
         if (!text) throw new Error();
-        document.title = `${text.name} | Nifkit`;
+        document.title = `${text.name} | Lunder Tools`;
         setView({ kind: "tool", slug: meta.slug, category: meta.category, text });
       })
       .catch(() => setView({ kind: "missing" }));
