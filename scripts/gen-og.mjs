@@ -19,6 +19,9 @@ try {
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const read = (p) => readFileSync(ROOT + p, "utf8");
+const siteSource = read("src/lib/site.ts");
+const SITE_NAME = siteSource.match(/name:\\s*"([^"]+)"/)?.[1] ?? "Lunder Tools";
+const SITE_URL = siteSource.match(/url:\\s*"([^"]+)"/)?.[1] ?? "https://lunder-tools.pages.dev";
 const json = (p) => JSON.parse(read(p));
 const OUT = ROOT + "public/og/";
 mkdirSync(OUT, { recursive: true });
@@ -80,7 +83,7 @@ const Logo = () =>
       h("path", { d: MARK.shoulder, fill: ORANGE }),
       h("path", { d: MARK.leg, fill: INK }),
     ),
-    h("div", { style: { fontSize: 32, fontWeight: 600, color: INK, letterSpacing: -0.5 } }, "Nifkit"),
+    h("div", { style: { fontSize: 32, fontWeight: 600, color: INK, letterSpacing: -0.5 } }, SITE_NAME),
   );
 
 const Chip = (text, color) =>
@@ -124,7 +127,7 @@ function Card({ accent, accent2, icon, art, eyebrow, title, desc, chips }) {
       "div",
       { style: { display: "flex", justifyContent: "space-between", alignItems: "center" } },
       Logo(),
-      h("div", { style: { fontSize: 22, color: MUTED } }, "nifkit.com"),
+      h("div", { style: { fontSize: 22, color: MUTED } }, SITE_URL.replace(/^https?:\\/\\//, "")),
     ),
     h(
       "div",
