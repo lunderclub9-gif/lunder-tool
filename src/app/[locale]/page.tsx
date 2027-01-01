@@ -10,6 +10,7 @@ import CategoryCard from "@/components/CategoryCard";
 import { categoryArtKeys } from "@/components/CategoryArt";
 import FeaturedToolCard, { featuredIconKeys } from "@/components/FeaturedToolCard";
 import Faq from "@/components/Faq";
+import AdSlot from "@/components/AdSlot";
 import HeroSearch from "@/components/home/HeroSearch";
 import PasteAnything from "@/components/home/PasteAnything";
 import HomeShelf from "@/components/home/HomeShelf";
@@ -128,6 +129,8 @@ export default async function Home({ params }: P) {
       </section>
 
       <StartFromTask locale={locale} title={m.ui.startTaskTitle} sub={m.ui.startTaskSub} tasks={m.ui.tasks as Record<string, string>} toolName={(slug) => toolMsg(m, slug).name} />
+
+      <AdSlot placement="home-inline" code={process.env.NEXT_PUBLIC_ADSTERRA_HOME_CODE} minHeight={260} />
 
       <section className="pt-14" aria-labelledby="browse-cats">
         <h2 id="browse-cats" className="mb-4 text-lg font-semibold text-text-primary">

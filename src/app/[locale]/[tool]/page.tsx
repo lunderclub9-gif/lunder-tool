@@ -22,6 +22,7 @@ import FavouriteButton from "@/components/FavouriteButton";
 import { ZenBar, ZenToggle } from "@/components/Zen";
 import { HelpButton, HelpDialog } from "@/components/ToolHelp";
 import ToolHeaderBar from "@/components/ToolHeaderBar";
+import AdSlot from "@/components/AdSlot";
 import Hint from "@/components/Hint";
 import Feedback from "@/components/Feedback";
 import { feedbackUi } from "@/lib/feedback-ui";
@@ -249,6 +250,8 @@ export default async function ToolPage({ params }: P) {
         <ToolLoader slug={tool} t={tm.t ?? {}} c={m.common} />
       </div>
       <HandoffReceiver slug={tool} />
+      {!workspace && <AdSlot placement="tool-below" code={process.env.NEXT_PUBLIC_ADSTERRA_TOOL_CODE} minHeight={260} />}
+
       <div className="zen-hide mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <a href={`/${locale}/privacy/`} className="flex items-center gap-2 text-[12px] text-text-secondary underline-offset-2 hover:text-text-primary hover:underline">
