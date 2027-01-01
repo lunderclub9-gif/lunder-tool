@@ -631,10 +631,9 @@ type PrfOut = { results?: { first?: ArrayBuffer | ArrayBufferView }; enabled?: b
 type PkCred = PublicKeyCredential & { response: AuthenticatorAttestationResponse & { getTransports?: () => string[] } };
 const asBytes = (x: ArrayBuffer | ArrayBufferView) => (x instanceof ArrayBuffer ? new Uint8Array(x) : new Uint8Array(x.buffer, x.byteOffset, x.byteLength));
 
-/** rpId: lunder-tools.com on the live site and its subdomains, the page host elsewhere (localhost in dev). */
+/** Bind passkeys to the exact host serving this build (Pages or a future custom domain). */
 export function passkeyRpId(): string {
-  const h = location.hostname;
-  return h === "lunder-tools.com" || h.endsWith(".lunder-tools.com") ? "lunder-tools.com" : h;
+  return location.hostname.toLowerCase();
 }
 
 /**
