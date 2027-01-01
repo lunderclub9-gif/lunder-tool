@@ -50,6 +50,18 @@ The intended host is Cloudflare Pages. The project is designed for a static expo
 
 The build should be validated in GitHub Actions before connecting production hosting. Cloudflare account setup and the final `pages.dev` hostname still need to be confirmed.
 
+## Display ads (Adsterra)
+
+The site includes three optional display-ad placements: one on the home page, one on category pages, and one below the main tool/help content on tool pages. Full-screen editor workspaces are excluded. Ad slots remain absent from the page unless an official Adsterra code snippet is configured.
+
+After Adsterra approves the site and provides the unit codes, configure these build-time variables in Cloudflare Pages:
+
+- `NEXT_PUBLIC_ADSTERRA_HOME_CODE`
+- `NEXT_PUBLIC_ADSTERRA_CATEGORY_CODE`
+- `NEXT_PUBLIC_ADSTERRA_TOOL_CODE`
+
+Use only Banner or Native Banner units sized to match each slot. Do not enable Popunder, Social Bar, or Smartlink formats for this utility site. Each snippet is isolated in a lazy-loaded sandboxed iframe so ad scripts cannot replace the main page or interfere with file/tool controls. Check the exact unit code and display height before enabling it. Leave all variables empty until the publisher account and website are approved.
+
 ## Repository layout
 
 - `src/app/[locale]/`: localized pages and routes.
