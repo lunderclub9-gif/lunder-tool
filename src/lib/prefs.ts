@@ -43,7 +43,7 @@ export const KEYS = {
   lang: "lunder-tools:lang",
   saveStrings: "lunder-tools:save-strings",
 } as const;
-// IndexedDB: "nifkit" (recent file copies) and "lunder-tools-start" (the Start page background image).
+// IndexedDB: "lunder-tools" (recent file copies) and "lunder-tools-start" (the Start page background image).
 
 let cache: Prefs | null = null;
 export function getPrefs(): Prefs {
