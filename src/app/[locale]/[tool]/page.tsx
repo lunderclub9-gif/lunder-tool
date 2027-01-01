@@ -294,7 +294,7 @@ export default async function ToolPage({ params }: P) {
         labels={{ share: m.ui.share, shareOn: m.ui.shareOn, copyLink: m.ui.copyLink, linkCopied: m.ui.linkCopied, email: m.ui.email }}
       />
       <Faq title={m.ui.faqTitle} items={faq} />
-      {!workspace && <AdSlot placement="tool-below" code={process.env.NEXT_PUBLIC_ADSTERRA_TOOL_CODE} height={280} />}
+      {!workspace && <AdSlot placement="tool-below" code={process.env.NEXT_PUBLIC_ADSTERRA_TOOL_CODE} minHeight={280} />}
       {related.length > 0 && (
         <section className="pt-12">
           <h2 className="mb-3 text-base font-semibold text-text-primary">{m.ui.related}</h2>
