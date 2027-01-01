@@ -14,6 +14,7 @@ import CategoryArt, { categoryArtKeys } from "@/components/CategoryArt";
 import CategoryCard from "@/components/CategoryCard";
 import { SITE } from "@/lib/site";
 import { ChevronRight, Gift, Github, Lock, UserX } from "@/components/icons";
+import AdSlot from "@/components/AdSlot";
 
 type P = { params: Promise<{ locale: string; category: string }> };
 
@@ -130,6 +131,8 @@ export default async function CategoryPage({ params }: P) {
           })}
         </div>
       </section>
+
+      <AdSlot placement="category-inline" code={process.env.NEXT_PUBLIC_ADSTERRA_CATEGORY_CODE} height={280} />
 
       <section className="pt-10" aria-labelledby="all-tools">
         <h2 id="all-tools" className="mb-1 text-base font-semibold text-text-primary">
