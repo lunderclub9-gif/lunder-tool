@@ -3,9 +3,9 @@
 // They are pages of existing tools, not tools: they are NOT in TOOLS, so they never change the "N tools" counts.
 //
 // Chosen by search demand (DataForSEO Google Ads monthly volume, global English and US, 2026-12-05; see
-// memory/discovery/2026-12-05-unit-pair-volumes.md). The first TOP_ALL pairs are built in all 19 locales, the
-// rest only in MAIN_LOCALES, to keep thin-content risk low. Add a pair = one RAW row (units must exist in the
-// family's converter); everything else (route, sitemaps, search, HTML sitemap, 404) follows from this list.
+// memory/discovery/2026-12-05-unit-pair-volumes.md). This fork supports English, Arabic and French only, and
+// every selected pair page is generated in all three supported locales. Add a pair = one RAW row (units must
+// exist in the family's converter); everything else (route, sitemaps, search, HTML sitemap, 404) follows from this list.
 // Plain data + math only: safe to import from server code and from the static sitemap/search routes.
 import { GROUPS, convert } from "@/tools/_utilities/units";
 import { ENERGY, FUEL, POWER, PRESSURE, fromBase, toBase, type Unit as Unit2 } from "@/tools/_converters-2/units";
@@ -30,9 +30,8 @@ export const FAMILIES: Record<Family, { base: string; group?: string; units?: Un
   fuel: { base: "fuel-economy-converter", units: FUEL },
 };
 
-/** Locales that get every pair; the other locales only get the TOP_ALL most searched. */
-export const MAIN_LOCALES: readonly Locale[] = ["en", "ar", "es", "fr", "hi", "ja", "ur", "zh"];
-export const TOP_ALL = 30;
+/** Every supported site locale receives the curated unit-pair pages. */
+export const MAIN_LOCALES: readonly Locale[] = LOCALE_CODES;
 
 // [slug, family, from unit id, to unit id, global monthly searches, US monthly searches], most searched first.
 const RAW: [string, Family, string, string, number, number][] = [
@@ -153,7 +152,7 @@ export const UNIT_PAIRS: UnitPair[] = RAW.filter(([slug, f, a, b]) => !toolSlugs
   volume,
   volumeUs,
   rank,
-  locales: rank < TOP_ALL ? LOCALE_CODES : MAIN_LOCALES,
+  locales: MAIN_LOCALES,
 }));
 
 const BY_SLUG = new Map(UNIT_PAIRS.map((p) => [p.slug, p]));
