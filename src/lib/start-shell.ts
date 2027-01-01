@@ -1,13 +1,13 @@
 // Start page first-paint clock. The page's widgets need client JS (they live in localStorage), so before hydration
 // the prerendered HTML showed only the background and the header icons. When the last visit showed a digital clock,
-// its time line's exact box and text style are remembered here ("nifkit:start-shell"); a tiny inline script right
+// its time line's exact box and text style are remembered here ("lunder-tools:start-shell"); a tiny inline script right
 // after an empty fixed element in the prerendered HTML fills in the current time at that box before any bundle
 // runs. After mount StartPage drops it: at once when the real clock is not exactly there, else just after the real
 // one has faded in on top of it, so nothing jumps or blinks. Any mismatch (other locale, window size, theme,
 // scrolled, a shared #mode= link, an unreadable hint) leaves the element hidden: then the page looks as before.
-// The background itself is painted before JS by theme-script.ts from "nifkit:start-paint" (modes/Background.tsx).
+// The background itself is painted before JS by theme-script.ts from "lunder-tools:start-paint" (modes/Background.tsx).
 
-export const SHELL_KEY = "nifkit:start-shell";
+export const SHELL_KEY = "lunder-tools:start-shell";
 
 type Hint = {
   v: 1;
