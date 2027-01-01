@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { isLocale, type Locale } from "@/lib/i18n";
 import { getMessages, toolMsg } from "@/lib/messages";
 import { faqNode, jsonLd, orgNode, seo, websiteNode } from "@/lib/seo";
@@ -11,8 +10,6 @@ import CategoryCard from "@/components/CategoryCard";
 import { categoryArtKeys } from "@/components/CategoryArt";
 import FeaturedToolCard, { featuredIconKeys } from "@/components/FeaturedToolCard";
 import Faq from "@/components/Faq";
-import SponsorCard, { sponsorUi } from "@/components/SponsorCard";
-import { SPONSORS } from "@/lib/sponsors";
 import HeroSearch from "@/components/home/HeroSearch";
 import PasteAnything from "@/components/home/PasteAnything";
 import HomeShelf from "@/components/home/HomeShelf";
@@ -131,26 +128,6 @@ export default async function Home({ params }: P) {
       </section>
 
       <StartFromTask locale={locale} title={m.ui.startTaskTitle} sub={m.ui.startTaskSub} tasks={m.ui.tasks as Record<string, string>} toolName={(slug) => toolMsg(m, slug).name} />
-
-      <section className="pt-14" aria-labelledby="sponsors">
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <div>
-            <h2 id="sponsors" className="text-lg font-semibold text-text-primary">
-              {m.ui.sponsorsTitle}
-            </h2>
-            <p className="text-[13px] text-text-secondary">{m.ui.sponsorsIntro}</p>
-          </div>
-          <Link href={`/${locale}/sponsor/`} className="text-[13px] font-medium text-brand-primary-ink hover:underline">
-            {m.ui.becomeSponsor}
-          </Link>
-        </div>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {SPONSORS.map((s) => (
-            <SponsorCard key={s.id} sponsor={s} ui={sponsorUi(m.ui as unknown as Record<string, string>)} placement="home" />
-          ))}
-          <SponsorCard sponsor={null} ui={sponsorUi(m.ui as unknown as Record<string, string>)} placement="home" />
-        </div>
-      </section>
 
       <section className="pt-14" aria-labelledby="browse-cats">
         <h2 id="browse-cats" className="mb-4 text-lg font-semibold text-text-primary">
