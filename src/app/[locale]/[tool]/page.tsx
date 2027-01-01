@@ -250,6 +250,8 @@ export default async function ToolPage({ params }: P) {
         <ToolLoader slug={tool} t={tm.t ?? {}} c={m.common} />
       </div>
       <HandoffReceiver slug={tool} />
+      {!workspace && <AdSlot placement="tool-below" code={process.env.NEXT_PUBLIC_ADSTERRA_TOOL_CODE} minHeight={260} />}
+
       <div className="zen-hide mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <a href={`/${locale}/privacy/`} className="flex items-center gap-2 text-[12px] text-text-secondary underline-offset-2 hover:text-text-primary hover:underline">
@@ -294,7 +296,6 @@ export default async function ToolPage({ params }: P) {
         labels={{ share: m.ui.share, shareOn: m.ui.shareOn, copyLink: m.ui.copyLink, linkCopied: m.ui.linkCopied, email: m.ui.email }}
       />
       <Faq title={m.ui.faqTitle} items={faq} />
-      {!workspace && <AdSlot placement="tool-below" code={process.env.NEXT_PUBLIC_ADSTERRA_TOOL_CODE} minHeight={280} />}
       {related.length > 0 && (
         <section className="pt-12">
           <h2 className="mb-3 text-base font-semibold text-text-primary">{m.ui.related}</h2>
