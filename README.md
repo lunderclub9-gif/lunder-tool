@@ -60,7 +60,7 @@ After Adsterra approves the site and provides the unit codes, configure these bu
 - `NEXT_PUBLIC_ADSTERRA_CATEGORY_CODE`
 - `NEXT_PUBLIC_ADSTERRA_TOOL_CODE`
 
-Use only Banner or Native Banner units sized to match each slot. Do not enable Popunder, Social Bar, or Smartlink formats for this utility site. Each snippet is isolated in a lazy-loaded sandboxed iframe so ad scripts cannot replace the main page or interfere with file/tool controls. Check the exact unit code and display height before enabling it. Leave all variables empty until the publisher account and website are approved.
+Use only Banner or Native Banner units sized to match each slot. Do not enable Popunder, Social Bar, or Smartlink formats for this utility site. Each snippet is inserted at its page placement, with `data-cfasync="false"` on scripts so Cloudflare Rocket Loader does not rewrite them. Use only the exact display/native-banner code from the approved publisher dashboard; never paste visitor-provided code. Check the unit's size and inspect the site after enabling it. Leave all variables empty until the publisher account and website are approved.
 
 ## Repository layout
 
