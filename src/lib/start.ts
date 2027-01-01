@@ -1,5 +1,5 @@
 "use client";
-// Start page and launch settings, stored only in this browser ("nifkit:start").
+// Start page and launch settings, stored only in this browser ("lunder-tools:start").
 // The root page's inline script (src/app/(root)/page.tsx) reads `open`, `openTool`, `newtab` and `newtabTool`
 // from the same key, so keep those names and values stable.
 import { useSyncExternalStore } from "react";
@@ -111,16 +111,16 @@ export const DEFAULT_START: StartPrefs = {
   newtabTool: "",
 };
 
-const KEY = "nifkit:start";
-const EVENT = "nifkit:start";
-export const NOTE_KEY = "nifkit:start-note";
-export const TODO_KEY = "nifkit:start-todo";
-export const LAST_KEY = "nifkit:last";
-export const LANG_KEY = "nifkit:lang";
-export const MODES_KEY = "nifkit:start-modes";
-export const CLOCKS_KEY = "nifkit:start-clocks";
-export const COUNTDOWNS_KEY = "nifkit:start-countdowns";
-export const ONETHING_KEY = "nifkit:start-onething";
+const KEY = "lunder-tools:start";
+const EVENT = "lunder-tools:start";
+export const NOTE_KEY = "lunder-tools:start-note";
+export const TODO_KEY = "lunder-tools:start-todo";
+export const LAST_KEY = "lunder-tools:last";
+export const LANG_KEY = "lunder-tools:lang";
+export const MODES_KEY = "lunder-tools:start-modes";
+export const CLOCKS_KEY = "lunder-tools:start-clocks";
+export const COUNTDOWNS_KEY = "lunder-tools:start-countdowns";
+export const ONETHING_KEY = "lunder-tools:start-onething";
 /** Has this browser ever saved Start settings? (Used to migrate an existing layout into a mode.) */
 export function hasSavedStart() {
   try {
@@ -205,8 +205,8 @@ export function webSearchUrl(engine: Engine, q: string) {
   return e.url + encodeURIComponent(q);
 }
 
-// Background image: a Blob in IndexedDB ("nifkit-start" / "bg"), never uploaded.
-const DB = "nifkit-start";
+// Background image: a Blob in IndexedDB ("lunder-tools-start" / "bg"), never uploaded.
+const DB = "lunder-tools-start";
 function db(): Promise<IDBDatabase> {
   return new Promise((res, rej) => {
     const r = indexedDB.open(DB, 1);
