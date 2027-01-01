@@ -10,8 +10,8 @@
 // (PBKDF2-SHA-256, 600k) and every registered passkey (WebAuthn PRF output, HKDF-SHA-256). Several passkeys and the
 // passphrase coexist; adding one needs an existing one. Vaults from before 2026-12-06 used the PBKDF2 key directly:
 // those bits become the master key on the next unlock, so nothing is re-encrypted.
-// Ciphertext lives in IndexedDB "nifkit-vault" (not localStorage, which browsers and extensions copy around more).
-// localStorage "nifkit:vault" keeps only non-secret metadata (provider, host, last 4 characters, times).
+// Ciphertext lives in IndexedDB "lunder-tools-vault" (not localStorage, which browsers and extensions copy around more).
+// localStorage "lunder-tools:vault" keeps only non-secret metadata (provider, host, last 4 characters, times).
 
 export type VaultMode = "session" | "device" | "passphrase" | "passkey";
 /** Locked under the vault master key (passphrase or passkey). */
@@ -60,7 +60,7 @@ export const PROVIDERS: Record<string, Provider> = {
   deepseek: P({ id: "deepseek", name: "DeepSeek", origins: ["https://api.deepseek.com"], auth: { kind: "bearer" }, keyUrl: "https://platform.deepseek.com/api_keys", placeholder: "sk-...", env: ["DEEPSEEK_API_KEY"] }),
   xai: P({ id: "xai", name: "xAI", origins: ["https://api.x.ai"], auth: { kind: "bearer" }, keyUrl: "https://console.x.ai", placeholder: "xai-...", env: ["XAI_API_KEY", "GROK_API_KEY"] }),
   perplexity: P({ id: "perplexity", name: "Perplexity", origins: ["https://api.perplexity.ai"], auth: { kind: "bearer" }, keyUrl: "https://www.perplexity.ai/settings/api", placeholder: "pplx-...", env: ["PERPLEXITY_API_KEY", "PPLX_API_KEY"] }),
-  openrouter: P({ id: "openrouter", name: "OpenRouter", origins: ["https://openrouter.ai"], auth: { kind: "bearer" }, headers: { "X-Title": "Nifkit" }, keyUrl: "https://openrouter.ai/settings/keys", placeholder: "sk-or-...", env: ["OPENROUTER_API_KEY"] }),
+  openrouter: P({ id: "openrouter", name: "OpenRouter", origins: ["https://openrouter.ai"], auth: { kind: "bearer" }, headers: { "X-Title": "Lunder Tools" }, keyUrl: "https://openrouter.ai/settings/keys", placeholder: "sk-or-...", env: ["OPENROUTER_API_KEY"] }),
   ollama: P({ id: "ollama", name: "Ollama", origins: [], auth: { kind: "none" }, custom: { defaultBase: "http://localhost:11434" }, env: ["OLLAMA_HOST", "OLLAMA_BASE_URL"] }),
   lmstudio: P({ id: "lmstudio", name: "LM Studio", origins: [], auth: { kind: "bearer", optional: true }, custom: { defaultBase: "http://localhost:1234" }, env: ["LMSTUDIO_BASE_URL"] }),
   custom: P({ id: "custom", name: "OpenAI-compatible", origins: [], auth: { kind: "bearer", optional: true }, custom: { defaultBase: "https://" }, env: ["OPENAI_COMPATIBLE_BASE_URL"] }),
@@ -128,13 +128,13 @@ type Index = {
   idleMin: number;
 };
 
-const LS = "nifkit:vault";
-const DB = "nifkit-vault";
-export const VAULT_EVENT = "nifkit:vault";
+const LS = "lunder-tools:vault";
+const DB = "lunder-tools-vault";
+export const VAULT_EVENT = "lunder-tools:vault";
 export const PBKDF2_ITER = 600_000;
-const CHECK = "nifkit-vault-check";
-const aad = (id: string) => new TextEncoder().encode(`nifkit-vault:v1:${id}`);
-export const PASSKEY_INFO = "nifkit-vault:v1:passkey";
+const CHECK = "lunder-tools-vault-check";
+const aad = (id: string) => new TextEncoder().encode(`lunder-tools-vault:v1:${id}`);
+export const PASSKEY_INFO = "lunder-tools-vault:v1:passkey";
 
 // ---------- small storage helpers ----------
 function lsGet(k: string): string | null {
@@ -258,11 +258,11 @@ let migrated: Promise<void> | null = null;
 export function migrateLegacyGemini(): Promise<void> {
   if (migrated) return migrated;
   migrated = (async () => {
-    const raw = lsGet("nifkit:gemini:key");
+    const raw = lsGet("lunder-tools:gemini:key");
     if (!raw) return;
     try {
       const { iv, ct } = JSON.parse(raw) as { iv: string; ct: string };
-      const db = await idbOpen("nifkit-ai", ["keys"]);
+      const db = await idbOpen("lunder-tools-ai", ["keys"]);
       const wk = await new Promise<CryptoKey | undefined>((res, rej) => {
         const r = db.transaction("keys", "readonly").objectStore("keys").get("gemini-wrap");
         r.onsuccess = () => res(r.result as CryptoKey | undefined);
@@ -279,7 +279,7 @@ export function migrateLegacyGemini(): Promise<void> {
       });
       db.close();
     } catch {}
-    lsSet("nifkit:gemini:key", null);
+    lsSet("lunder-tools:gemini:key", null);
   })();
   return migrated;
 }
@@ -294,7 +294,7 @@ export function vaultList(): EntryMeta[] {
 }
 /** Sync check, safe in render: a saved (maybe locked) or session secret exists. Counts the not-yet-migrated Gemini key. */
 export function vaultHas(id: string): boolean {
-  return session.has(id) || !!readIndex().entries[id] || (id === "gemini" && !!lsGet("nifkit:gemini:key"));
+  return session.has(id) || !!readIndex().entries[id] || (id === "gemini" && !!lsGet("lunder-tools:gemini:key"));
 }
 export function vaultMeta(id: string): EntryMeta | undefined {
   return session.get(id)?.meta ?? readIndex().entries[id];
@@ -345,7 +345,7 @@ export async function vaultSave(id: string, secret: string, opts: { mode?: Vault
     try {
       await idb("items", "delete", id);
     } catch {}
-    if (id === "gemini") lsSet("nifkit:gemini:key", null);
+    if (id === "gemini") lsSet("lunder-tools:gemini:key", null);
   } else {
     let key: CryptoKey | null;
     if (isLockMode(mode)) {
@@ -380,7 +380,7 @@ export async function vaultRemove(id: string, fire = true): Promise<void> {
   try {
     await idb("items", "delete", id);
   } catch {}
-  if (id === "gemini") lsSet("nifkit:gemini:key", null);
+  if (id === "gemini") lsSet("lunder-tools:gemini:key", null);
   if (fire) notify();
 }
 
@@ -393,7 +393,7 @@ export async function vaultRemoveAll(): Promise<void> {
   passKey = null;
   const ix = readIndex();
   lsSet(LS, JSON.stringify({ v: 1, entries: {}, pass: null, idleMin: ix.idleMin }));
-  lsSet("nifkit:gemini:key", null);
+  lsSet("lunder-tools:gemini:key", null);
   try {
     await idb("items", "clear");
   } catch {}
@@ -631,10 +631,10 @@ type PrfOut = { results?: { first?: ArrayBuffer | ArrayBufferView }; enabled?: b
 type PkCred = PublicKeyCredential & { response: AuthenticatorAttestationResponse & { getTransports?: () => string[] } };
 const asBytes = (x: ArrayBuffer | ArrayBufferView) => (x instanceof ArrayBuffer ? new Uint8Array(x) : new Uint8Array(x.buffer, x.byteOffset, x.byteLength));
 
-/** rpId: nifkit.com on the live site and its subdomains, the page host elsewhere (localhost in dev). */
+/** rpId: lunder-tools.com on the live site and its subdomains, the page host elsewhere (localhost in dev). */
 export function passkeyRpId(): string {
   const h = location.hostname;
-  return h === "nifkit.com" || h.endsWith(".nifkit.com") ? "nifkit.com" : h;
+  return h === "lunder-tools.com" || h.endsWith(".lunder-tools.com") ? "lunder-tools.com" : h;
 }
 
 /**
@@ -794,9 +794,9 @@ export async function vaultAddPasskey(opts: { name?: string; proof?: LockProof }
     try {
       cred = (await navigator.credentials.create({
         publicKey: {
-          rp: { id: rpId, name: "Nifkit" },
+          rp: { id: rpId, name: "Lunder Tools" },
           // A distinct user handle per passkey: the same handle would make a platform provider replace the first passkey.
-          user: { id: crypto.getRandomValues(new Uint8Array(16)) as BufferSource, name: "Nifkit key vault", displayName: "Nifkit key vault" },
+          user: { id: crypto.getRandomValues(new Uint8Array(16)) as BufferSource, name: "Lunder Tools key vault", displayName: "Lunder Tools key vault" },
           challenge: crypto.getRandomValues(new Uint8Array(32)),
           pubKeyCredParams: [
             { type: "public-key", alg: -7 },
