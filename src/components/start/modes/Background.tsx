@@ -18,7 +18,7 @@ const PAINT_MAX = 24_000;
 const PAINTED: Bg[] = ["gradient", "mesh", "dusk", "dots", "night"];
 
 /** Where theme-script.ts finds the last painted background for the next new tab. */
-const PAINT_KEY = "nifkit:start-paint";
+const PAINT_KEY = "lunder-tools:start-paint";
 type Paint = { i: string; c?: string; z?: string } | null;
 function savePaint(p: Paint) {
   try {
@@ -75,10 +75,10 @@ export default function Background({ bg, dim, still, dark, wall }: { bg: Bg; dim
         u = URL.createObjectURL(b);
         setUrl(u);
       });
-    window.addEventListener("nifkit:start-bg", reload);
+    window.addEventListener("lunder-tools:start-bg", reload);
     return () => {
       live = false;
-      window.removeEventListener("nifkit:start-bg", reload);
+      window.removeEventListener("lunder-tools:start-bg", reload);
       if (u) URL.revokeObjectURL(u);
       setUrl(null);
     };
