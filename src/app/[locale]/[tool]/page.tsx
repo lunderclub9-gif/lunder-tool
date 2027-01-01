@@ -22,6 +22,7 @@ import FavouriteButton from "@/components/FavouriteButton";
 import { ZenBar, ZenToggle } from "@/components/Zen";
 import { HelpButton, HelpDialog } from "@/components/ToolHelp";
 import ToolHeaderBar from "@/components/ToolHeaderBar";
+import AdSlot from "@/components/AdSlot";
 import Hint from "@/components/Hint";
 import Feedback from "@/components/Feedback";
 import { feedbackUi } from "@/lib/feedback-ui";
@@ -293,6 +294,7 @@ export default async function ToolPage({ params }: P) {
         labels={{ share: m.ui.share, shareOn: m.ui.shareOn, copyLink: m.ui.copyLink, linkCopied: m.ui.linkCopied, email: m.ui.email }}
       />
       <Faq title={m.ui.faqTitle} items={faq} />
+      {!workspace && <AdSlot placement="tool-below" code={process.env.NEXT_PUBLIC_ADSTERRA_TOOL_CODE} height={280} />}
       {related.length > 0 && (
         <section className="pt-12">
           <h2 className="mb-3 text-base font-semibold text-text-primary">{m.ui.related}</h2>
