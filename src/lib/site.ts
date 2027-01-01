@@ -7,9 +7,9 @@ export const SITE = {
   url: "https://lunder-tools.pages.dev",
   // Contact email is intentionally unset until the site owner supplies a working address.
   mail: null as readonly [string, string, string] | null,
-  repo: "https://github.com/lunderclub9-gif/nifkit",
+  repo: "https://github.com/lunderclub9-gif/lunder-tool",
   social: [
-    { name: "Lunder Tools on GitHub", href: "https://github.com/lunderclub9-gif/nifkit", icon: "Github" },
+    { name: "Lunder Tools on GitHub", href: "https://github.com/lunderclub9-gif/lunder-tool", icon: "Github" },
   ] as { name: string; href: string; icon: IconName }[],
 };
 
