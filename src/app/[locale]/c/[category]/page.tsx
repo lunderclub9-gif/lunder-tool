@@ -12,8 +12,6 @@ import FeaturedToolCard, { featuredIconKeys } from "@/components/FeaturedToolCar
 import CategoryBadge from "@/components/CategoryBadge";
 import CategoryArt, { categoryArtKeys } from "@/components/CategoryArt";
 import CategoryCard from "@/components/CategoryCard";
-import SponsorCard, { sponsorUi } from "@/components/SponsorCard";
-import { sponsorForCategory } from "@/lib/sponsors";
 import { SITE } from "@/lib/site";
 import { ChevronRight, Gift, Github, Lock, UserX } from "@/components/icons";
 
@@ -132,11 +130,6 @@ export default async function CategoryPage({ params }: P) {
           })}
         </div>
       </section>
-
-      <aside className="grid grid-cols-1 gap-3 pt-6 sm:grid-cols-2" aria-label={m.ui.sponsorsTitle}>
-        <SponsorCard sponsor={sponsorForCategory(category)} ui={sponsorUi(m.ui as unknown as Record<string, string>)} placement="category" detail={category} variant="wide" />
-        <SponsorCard sponsor={null} ui={sponsorUi(m.ui as unknown as Record<string, string>)} placement="category" detail={category} variant="wide" />
-      </aside>
 
       <section className="pt-10" aria-labelledby="all-tools">
         <h2 id="all-tools" className="mb-1 text-base font-semibold text-text-primary">
