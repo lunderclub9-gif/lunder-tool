@@ -1,5 +1,5 @@
 "use client";
-// Settings > Start: which page Nifkit opens to (the root URL) and what the New Tab extension shows.
+// Settings > Start: choose which page opens when the site is visited.
 // The values are read by the inline script in src/app/(root)/page.tsx.
 import { useEffect, useState, type ReactNode } from "react";
 import { Select } from "@/components/ui/Select";
@@ -8,9 +8,6 @@ import { TARGETS, setStart, useStart, type StartPrefs, type Target } from "@/lib
 
 type Ui = Record<string, string>;
 type RowProps = { id: string; title: string; desc: ReactNode; children: ReactNode };
-
-export const EXTENSION_ZIP = "/downloads/nifkit-new-tab.zip";
-const SITE_URL = "https://nifkit.com/";
 
 function TargetPicker({ ui, locale, which, Row }: { ui: Ui; locale: string; which: "open" | "newtab"; Row: (p: RowProps) => ReactNode }) {
   const prefs = useStart();
