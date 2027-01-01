@@ -46,7 +46,7 @@ jobs:
 
       - name: Build static export
         env:
-          NIFKIT_BUILD_CPUS: "1"
+          LUNDER_BUILD_CPUS: "1"
           NODE_OPTIONS: --max-old-space-size=6144
           NEXT_TELEMETRY_DISABLED: "1"
         run: |
