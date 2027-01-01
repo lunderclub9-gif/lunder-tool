@@ -1,6 +1,6 @@
 "use client";
-// Remembers the language in use ("nifkit:lang"), so the root page opens Nifkit in it, and, only when a launch
-// setting asks for "Last page visited", the last page ("nifkit:last"). Renders nothing.
+// Remembers the language in use ("lunder-tools:lang"), so the root page opens Lunder Tools in it, and, only when a launch
+// setting asks for "Last page visited", the last page ("lunder-tools:last"). Renders nothing.
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { LANG_KEY, LAST_KEY, needsLastPage } from "@/lib/start";
