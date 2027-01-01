@@ -6,15 +6,15 @@ const config: NextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   // globalNotFound: src/app/global-not-found.tsx -> out/404.html (no top-level root layout).
-  // NIFKIT_BUILD_CPUS sets how many workers generate the ~38k static pages (memory bound: about 2-3 GB each).
+  // LUNDER_BUILD_CPUS sets static-page generation workers; use 1 on memory-constrained builders (about 2-3 GB per worker).
   experimental: {
     globalNotFound: true,
-    ...(process.env.NIFKIT_BUILD_CPUS ? { cpus: Number(process.env.NIFKIT_BUILD_CPUS), webpackMemoryOptimizations: true } : {}),
+    ...(process.env.LUNDER_BUILD_CPUS ? { cpus: Number(process.env.LUNDER_BUILD_CPUS), webpackMemoryOptimizations: true } : {}),
   },
   webpack(cfg, { isServer, webpack }) {
     // Part of every code file's name. Change it to give all files new names, when browsers may have stored bad answers
     // for the old ones (2026-12-29: missing files were cached as "not found" for a year).
-    cfg.output.hashSalt = "nifkit-2";
+    cfg.output.hashSalt = "lunder-tools-1";
     if (!isServer) {
       // Some browser libraries (e.g. pptxgenjs) carry Node-only branches that import "node:fs" and friends.
       // Strip the scheme so the fallbacks below apply, and stub those modules out of the browser bundle.

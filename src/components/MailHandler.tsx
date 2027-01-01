@@ -9,8 +9,10 @@ export default function MailHandler() {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a[data-mail]") as HTMLAnchorElement | null;
       if (!a) return;
+      const target = mailto(a.dataset.mail ?? "", a.dataset.mailBody ?? "");
+      if (!target) return;
       e.preventDefault();
-      location.href = mailto(a.dataset.mail ?? "", a.dataset.mailBody ?? "");
+      location.href = target;
     };
     document.addEventListener("click", on);
     return () => document.removeEventListener("click", on);

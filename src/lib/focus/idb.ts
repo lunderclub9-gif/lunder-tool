@@ -5,7 +5,7 @@
 export type IdbStore = ReturnType<typeof idbStore>;
 
 export function idbStore(name: string, stores: Record<string, string>) {
-  const EVENT = `nifkit:idb:${name}`;
+  const EVENT = `lunder-tools:idb:${name}`;
   let opening: Promise<IDBDatabase> | null = null;
   const open = () =>
     (opening ??= new Promise<IDBDatabase>((res, rej) => {

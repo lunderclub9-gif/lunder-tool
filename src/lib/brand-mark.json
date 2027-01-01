@@ -1,7 +1,7 @@
 {
-  "_doc": "The Nifkit mark (Kit blocks, chosen 2026-12-04): a lowercase n built from three kit pieces. stem and leg take the ink colour, shoulder takes the brand orange. Used by Header.tsx, scripts/gen-icons.mjs and scripts/gen-og.mjs.",
-  "viewBox": "3 3 42 42",
-  "stem": "M9 7h5a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4Z",
-  "shoulder": "M20.5 7H29A14 14 0 0 1 43 21H20.5Z",
-  "leg": "M34 23.5h5a4 4 0 0 1 4 4v9.5a4 4 0 0 1-4 4h-5a4 4 0 0 1-4-4v-9.5a4 4 0 0 1 4-4Z"
+  "_doc": "Original Lunder Tools monogram: an abstract capital L drawn from a vertical stem and a horizontal base.",
+  "viewBox": "0 0 48 48",
+  "stem": "M8 6h8v36H8z",
+  "shoulder": "M8 34h32v8H8z",
+  "leg": "M32 30h8v12h-8z"
 }

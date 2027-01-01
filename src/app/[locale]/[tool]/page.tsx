@@ -24,8 +24,6 @@ import { HelpButton, HelpDialog } from "@/components/ToolHelp";
 import ToolHeaderBar from "@/components/ToolHeaderBar";
 import Hint from "@/components/Hint";
 import Feedback from "@/components/Feedback";
-import SponsorCard, { sponsorUi } from "@/components/SponsorCard";
-import { sponsorForTool } from "@/lib/sponsors";
 import { feedbackUi } from "@/lib/feedback-ui";
 import TagChip from "@/components/TagChip";
 import { Badge, badgeClass } from "@/components/ui/Badge";
@@ -294,9 +292,6 @@ export default async function ToolPage({ params }: P) {
         title={tm.name}
         labels={{ share: m.ui.share, shareOn: m.ui.shareOn, copyLink: m.ui.copyLink, linkCopied: m.ui.linkCopied, email: m.ui.email }}
       />
-      <aside className="pt-6" aria-label={m.ui.sponsorsTitle}>
-        <SponsorCard sponsor={sponsorForTool(tool, meta.category)} ui={sponsorUi(m.ui as unknown as Record<string, string>)} placement="tool" detail={tool} variant="wide" />
-      </aside>
       <Faq title={m.ui.faqTitle} items={faq} />
       {related.length > 0 && (
         <section className="pt-12">

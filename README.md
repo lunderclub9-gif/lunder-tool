@@ -1,126 +1,77 @@
-<p align="center">
-  <a href="https://nifkit.com"><img src="public/icons/icon-192.png" width="88" height="88" alt="Nifkit"></a>
-</p>
+# Lunder Tools
 
-<h1 align="center">Nifkit</h1>
+Free browser-based tools, in English, Arabic and French.
 
-<p align="center">
-  <b>1,500+ free browser tools that never upload your files.</b><br>
-  PDF, images, data, code, text, media, business, engineering and more, in 19 languages.<br>
-  Every tool is open source. Read exactly what runs in your browser.
-</p>
+Lunder Tools is an independent project maintained in this repository. It is based on the open-source **Nifkit** project by Usama Navid (GitHub: [concaption/nifkit](https://github.com/concaption/nifkit)).
 
-<p align="center">
-  <a href="https://nifkit.com"><b>nifkit.com</b></a> ·
-  <a href="#all-tools-are-open-source">Why open source</a> ·
-  <a href="#run-it-yourself">Run it yourself</a> ·
-  <a href="#add-a-tool">Add a tool</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a>
-</p>
+This repository is a modified fork, not the original Nifkit website. The original MIT licence and copyright notice are preserved in [LICENSE](LICENSE). Please keep those notices when redistributing the upstream code.
 
-<p align="center">
-  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2ea44f"></a>
-  <img alt="1,537 tools" src="https://img.shields.io/badge/tools-1%2C537-f97316">
-  <img alt="19 languages" src="https://img.shields.io/badge/languages-19-0ea5e9">
-  <img alt="No uploads" src="https://img.shields.io/badge/uploads-none-6b7280">
-  <img alt="Works offline" src="https://img.shields.io/badge/works-offline-6b7280">
-</p>
+## Project status
 
----
+- Public identity: **Lunder Tools**
+- Planned static site address: [lunder-tools.pages.dev](https://lunder-tools.pages.dev) (the final address may change when hosting is configured).
+- Supported website languages: English (`en`), Arabic (`ar`, right-to-left) and French (`fr`).
+- Front end: Next.js, React and Tailwind CSS.
+- Output: static website in `out/`; no application server is required for the static export.
+- Analytics: disabled by default. No analytics identifiers are configured in this repository.
+- Advertising: no sponsor placements or advertisements are included in this preparation build.
 
-## What it is
+## Run locally
 
-Nifkit is a site of small, fast tools for everyday jobs: merge a PDF, compress a photo, format JSON, convert a unit, make an invoice, check a regex, trim a video, find prayer times. Most tool sites upload your file to their server, make you sign up, cap your usage or fill the page with ads. Nifkit does the work on your own device instead.
-
-- **Private by design.** Files and text are processed in your browser with JavaScript, WebAssembly and on-device AI. They never leave your device. A handful of tools that need the internet (a DNS lookup, a link preview) say so clearly on the page.
-- **Free, no limits, no account.** No sign-up, no daily caps, no watermarks.
-- **Works offline.** Install it as an app, or turn on offline mode in Settings, and every tool keeps working without a connection.
-- **19 languages**, including right-to-left Arabic, Urdu and Saraiki.
-- **Fast.** A static site. Each tool is its own small bundle, loaded only when you open it.
-
-## All tools are open source
-
-Every one of the 1,537 tools is in this repository under the MIT licence. Each tool page on nifkit.com has an **Open source** badge that opens that tool's own source file here, so you can check what it does with your data before you use it.
-
-- One tool is one file: `src/tools/<slug>.tsx` (for example [`src/tools/merge-pdf.tsx`](src/tools/merge-pdf.tsx) for nifkit.com/en/merge-pdf/).
-- Shared helpers for a family of tools live next to them in `src/tools/_<pack>/`.
-- Fork it, self-host it, learn from it, or send a fix.
-
-## The tools
-
-| Category | Tools | Examples |
-|---|---:|---|
-| PDF | 83 | merge, split, compress, edit, sign, redact, PDF to Word, OCR |
-| Images | 117 | compress, resize, convert, crop, remove background, image to text |
-| Data | 97 | JSON, CSV, YAML, XML, SQL: format, convert, validate, query |
-| Developer | 283 | encoders, generators, regex, JWT, cron, diff, Python and other compilers |
-| Text | 81 | word count, case convert, diff, grammar check, summarize, translate |
-| Security | 50 | passwords, hashes, encryption, file encryption, 2FA codes |
-| Utilities | 250 | calculators, converters, QR codes, timers, finance and health |
-| Design | 68 | colours, contrast, gradients, CSS generators, fonts |
-| Business | 101 | invoices, receipts, quotes, letters, payslips |
-| Editors | 28 | full editors for documents, spreadsheets, slides, vector art, code, LaTeX, audio and video |
-| Files | 36 | inspect, compare, zip and convert any file |
-| Audio & Video | 68 | trim, convert, compress, extract audio, make GIFs |
-| Social Media | 42 | captions, hashtags, image sizes, post previews |
-| Engineering | 123 | circuit, structural, fluid and control calculators, simulators, reference tables |
-| Faith & calendars | 110 | prayer times, Quran reader and recitation, religious calendars and festival dates |
-
-The full, searchable list is at [nifkit.com](https://nifkit.com).
-
-## How it works
-
-- **Next.js 15 static export**, React 19, Tailwind CSS 4. No server: the build is plain HTML, CSS and JS that any static host or CDN can serve.
-- **Heavy lifting in the browser**: pdf-lib and PDF.js for PDFs, ffmpeg.wasm for audio and video, Pyodide for Python, pandoc and LaTeX compiled to WebAssembly, Tesseract for OCR, Chrome's built-in AI and Transformers.js for on-device AI. Large engines are downloaded only when a tool needs them, with the size shown first.
-- **A service worker** caches pages and tool code, so visited tools work offline; offline mode downloads everything.
-- **Translations**: English strings are the source; every other language falls back to English for any missing key.
-
-## Run it yourself
-
-Requirements: Node.js 20+ and pnpm.
+Requirements: Node.js 20+ and pnpm 10.
 
 ```bash
-pnpm install
-pnpm dev        # http://localhost:3000
-pnpm build      # static site in out/
-pnpm start      # serve out/
-pnpm lint       # type-check
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-The `out/` folder is the whole site. Upload it to any static host (Nginx, Caddy, Cloudflare Pages, Netlify, GitHub Pages, an S3 bucket).
+Open `http://localhost:3000`.
 
-## Project layout
+## Type-check and build
 
-```
-src/
-  app/[locale]/              pages: home, /c/<category>/, /<tool>/, start page, settings
-  components/ui/             the shared design system (buttons, fields, selects, dialogs...)
-  components/icons/          the icon set
-  lib/registry/<pack>.ts     tool lists, one file per pack, in display order
-  lib/i18n.ts                languages and text direction
-  messages/<locale>.json     site strings
-  messages/tools/<pack>/     tool strings per pack and language (en.json is the source)
-  tools/<slug>.tsx           one component per tool
-  tools/_<pack>/             helpers shared inside a pack
-  tools/kit.tsx              the tool kit: panels, file drop, copy and download, results, tables
-  tools/ToolLoader.tsx       generated: one lazy chunk per tool
-public/sw.js                 service worker (offline)
-scripts/                     loader generator, i18n checks, translation, OG images
+```bash
+pnpm lint
+pnpm build
 ```
 
-## Add a tool
+The static export is written to `out/`. The build also runs repository scripts that generate the tool loader, offline manifest, handoff metadata and social preview images.
 
-1. Add the slug to a pack in `src/lib/registry/<pack>.ts`.
-2. Create `src/tools/<slug>.tsx` with a default export taking `{ t, c }` (`ToolProps` from `kit.tsx`). Build the UI from `src/components/ui/` and `src/tools/kit.tsx` so it matches the rest of the site.
-3. Add `"<slug>": { "name", "desc", "t": { ... } }` to `src/messages/tools/<pack>/en.json`.
-4. Run `node scripts/gen-loader.mjs` (it also runs before `dev` and `build`) and `pnpm lint`.
+The project can generate many static pages. Do not assume the export fits a hosting provider's free-plan limits until the generated file count and largest asset sizes have been checked. The GitHub Actions validation workflow performs these checks against Cloudflare Pages Free's current published limits (20,000 files per site and 25 MiB per asset).
 
-The rules every tool follows are in [CONTRIBUTING.md](CONTRIBUTING.md): no uploads, logical CSS for right-to-left languages, shared components only.
+## Cloudflare Pages
+
+The intended host is Cloudflare Pages. The project is designed for a static export:
+
+- Framework preset: **Next.js (Static HTML Export)** or **None** with the build settings below.
+- Build command: `pnpm build`
+- Build output directory: `out`
+- Node.js: 22
+- Environment variable: `LUNDER_BUILD_CPUS=1`
+
+The build should be validated in GitHub Actions before connecting production hosting. Cloudflare account setup and the final `pages.dev` hostname still need to be confirmed.
+
+## Repository layout
+
+- `src/app/[locale]/`: localized pages and routes.
+- `src/components/`: shared interface components.
+- `src/lib/i18n.ts`: the public language list and right-to-left settings.
+- `src/lib/site.ts`: the public website identity, URL and repository link.
+- `src/lib/registry/`: tool registries.
+- `src/messages/`: site and tool translations.
+- `src/tools/`: tool implementations.
+- `public/`: static assets and offline resources.
+- `scripts/`: code generation and build checks.
+
+## Privacy and external services
+
+Many tools process text or files in the visitor's browser. Some tools intentionally contact external services, download large engines or use a visitor-supplied API key; each such tool should explain its network behaviour. Do not claim that every tool is fully offline or never contacts a service without checking its implementation.
+
+The current preparation build does not configure analytics or advertisements. Before public launch, review the privacy page against the final hosting, analytics, advertising and feedback configuration.
+
+## Upstream attribution and licence
+
+The upstream source project is [Nifkit](https://github.com/concaption/nifkit), created by Usama Navid. This fork retains the MIT licence and upstream copyright notice in [LICENSE](LICENSE). Lunder Tools branding, deployment configuration and modifications in this repository are maintained separately.
 
 ## Contributing
 
-Bug reports, tool ideas, translations and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Found a security or privacy problem? See [SECURITY.md](SECURITY.md).
-
-## Licence
-
-[MIT](LICENSE). Some tools load third-party engines at run time (for example ffmpeg.wasm, Pyodide, SwiftLaTeX); those keep their own licences, noted in the tool's code.
+This repository is currently maintained by its owner. Before accepting outside contributions, enable and document the preferred issue and pull-request workflow in GitHub repository settings.

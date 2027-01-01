@@ -82,7 +82,7 @@
 }
 .start-bg-night { background: radial-gradient(80% 60% at 50% 0%, rgb(60 22 8 / 0.55), transparent 70%), rgb(10 7 6); }
 
-/* Start page first paint: theme-script.ts paints the last background straight onto <html> (from "nifkit:start-paint")
+/* Start page first paint: theme-script.ts paints the last background straight onto <html> (from "lunder-tools:start-paint")
    before any JS runs, so a new tab never flashes the plain page colour. The body steps aside until the real layer mounts. */
 html[data-start-paint] body { background: transparent; }
 /* Start page effect canvas (modes/Effects.tsx) sits behind the content, so the body must not paint over it. */

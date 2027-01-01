@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { LOCALE_CODES, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { seo } from "@/lib/seo";
-import { SITE } from "@/lib/site";
 import { Mail, ShieldCheck } from "@/components/icons";
 import { mailLink } from "@/lib/mail";
 import { StorageStatus, OfflineStatus, BrowserCaps } from "@/components/PrivacyLive";
@@ -43,10 +42,8 @@ function Lead({ text }: { text: string }) {
 }
 
 // Build-time switches, so these lines ship in the same release as the change they describe:
-// NEXT_PUBLIC_CDN="cloudflare" when nifkit.com is served through Cloudflare's proxy (privCdn), and
-// NEXT_PUBLIC_TURNSTILE_SITE_KEY when the Feedback form runs Cloudflare Turnstile (privTurnstile).
+// Include the CDN note only when the deployment explicitly configures Cloudflare as its CDN.
 const CDN_CLOUDFLARE = process.env.NEXT_PUBLIC_CDN === "cloudflare";
-const TURNSTILE_ON = !!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 const NET_ITEMS = [
   "privNet1",
   ...(CDN_CLOUDFLARE ? ["privCdn"] : []),
@@ -55,7 +52,6 @@ const NET_ITEMS = [
   "privNet8",
   "privNet7",
   "privNet4",
-  ...(TURNSTILE_ON ? ["privTurnstile"] : []),
   "privNet6",
   "privNet5",
 ];

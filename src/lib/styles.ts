@@ -9,8 +9,8 @@ export type StyleId = (typeof STYLES)[number];
 export const FONTS = ["auto", "sans", "serif", "mono", "rounded"] as const;
 export type FontId = (typeof FONTS)[number];
 
-export const STYLE_KEY = "nifkit:style";
-export const FONT_KEY = "nifkit:font";
+export const STYLE_KEY = "lunder-tools:style";
+export const FONT_KEY = "lunder-tools:font";
 
 /** Picker previews: the typeface and corner each style uses. */
 export const STYLE_PREVIEW: Record<StyleId, { font: string; radius: string }> = {
@@ -58,7 +58,7 @@ function setAttr(name: "style" | "font", value: string, off: string, key: string
   } catch {}
   syncIconStyle();
   track("Look Changed", { [name]: value });
-  window.dispatchEvent(new Event("nifkit:style"));
+  window.dispatchEvent(new Event("lunder-tools:style"));
 }
 export const applyStyle = (id: StyleId) => setAttr("style", id, "default", STYLE_KEY);
 export const applyFont = (id: FontId) => setAttr("font", id, "auto", FONT_KEY);

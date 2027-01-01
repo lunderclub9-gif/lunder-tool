@@ -45,7 +45,7 @@ export default function Header({ locale, ui }: { locale: Locale; ui: Messages["u
   );
 }
 
-/** The Nifkit mark; shapes live in src/lib/brand-mark.json. The shoulder follows the chosen palette. */
+/** The Lunder Tools mark; shapes live in src/lib/brand-mark.json. The shoulder follows the chosen palette. */
 function Logo() {
   return (
     <svg width="22" height="22" viewBox={MARK.viewBox} aria-hidden="true">
