@@ -1,16 +1,13 @@
-# Security and privacy
+# Security policy
 
-Nifkit's promise is that files and text stay on the user's device. A tool that leaks data, loads code from an unexpected place, or can be made to run untrusted code is a serious bug.
+Lunder Tools is an independent, modified fork of Nifkit. Security reports for this fork should not be sent to the upstream Nifkit maintainer.
 
 ## Reporting
 
-Please report security or privacy problems privately through GitHub: on this repository, open the **Security** tab and choose **Report a vulnerability**. Include the tool's URL, steps to reproduce, and what is exposed.
+Private vulnerability reporting is not configured for this repository yet. Please do not publish exploit details, credentials, personal information or sensitive files in public discussions.
 
-Please do not open a public issue for these until a fix is live.
+Before this site is opened to the public, the repository owner must enable GitHub private vulnerability reporting or publish a verified private security contact here. Until that is done, this project does not claim to provide a private security-reporting channel.
 
-## In scope
+## Scope
 
-- Any tool sending file contents, typed text or other personal data off the device.
-- Cross-site scripting, for example through a file, a pasted value or a shared link.
-- Third-party code loaded from an unpinned or unexpected source.
-- The service worker serving stale or wrong content in a way that could be abused.
+Security-sensitive areas include browser file handling, HTML previews, WebAssembly engines, user-supplied API keys, local storage, service-worker caching and any tool that contacts an external service. Reports should identify the affected tool or page and the conditions needed to reproduce the issue, without including real user data.
