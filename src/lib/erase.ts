@@ -4,6 +4,7 @@
 // Every database the site or a tool opens. Only used where indexedDB.databases() is missing (older Firefox);
 // keep it in sync when a tool adds a store. "keyval-store" is the OCR library's own language cache.
 const FALLBACK_DBS = [
+  "lunder-tools", "lunder-tools-start", "lunder-tools-focus", "lunder-tools-habits", "lunder-tools-cards", "lunder-tools-vault", "lunder-tools-ai",
   "nifkit", "nifkit-start", "nifkit-focus", "nifkit-habits", "nifkit-cards", "nifkit-vault", "nifkit-ai",
   "nifkit-latex-ws", "nifkit-latex", "nifkit-texlive", "nifkit-spreadsheet-editor", "nifkit-svg-editor",
   "nifkit-video-editor", "toolkit-editors", "nifkit-slides-editor", "nifkit-api-client", "nifkit-audio-editor",
@@ -13,9 +14,9 @@ const FALLBACK_DBS = [
 export async function eraseAllLocalData() {
   try {
     // Keep an analytics opt-out: erasing data should never switch tracking back on.
-    const optOut = localStorage.getItem("nifkit:analytics");
+    const optOut = localStorage.getItem("lunder-tools:analytics") ?? localStorage.getItem("nifkit:analytics");
     localStorage.clear();
-    if (optOut) localStorage.setItem("nifkit:analytics", optOut);
+    if (optOut === "off") localStorage.setItem("lunder-tools:analytics", "off");
     sessionStorage.clear();
   } catch {}
   try {
@@ -35,7 +36,7 @@ export async function eraseAllLocalData() {
     for (const k of await caches.keys()) await caches.delete(k);
   } catch {}
   try {
-    // The private file system: downloaded AI models (nifkit-models) and anything else a tool saved there.
+    // The private file system: downloaded AI models and anything else a tool saved there.
     const root = await navigator.storage.getDirectory();
     for await (const name of (root as unknown as { keys(): AsyncIterable<string> }).keys()) await root.removeEntry(name, { recursive: true }).catch(() => {});
   } catch {}
