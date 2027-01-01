@@ -138,5 +138,6 @@
     "onlyBuiltDependencies": [
       "@tailwindcss/oxide"
     ]
-  }
+  },
+  "packageManager": "pnpm@10.34.10"
 }
