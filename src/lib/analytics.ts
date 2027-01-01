@@ -7,10 +7,11 @@
 // Never on key pages (lib/key-pages.ts: the bring-your-own-key tools and Settings): their security policy only allows
 // the key providers, so GTM and Mixpanel are not loaded there and no events are sent from them.
 import { isKeyPage } from "./key-pages";
+import { SITE } from "./site";
 
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "";
 export const MIXPANEL_TOKEN = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN || "";
-export const ANALYTICS_KEY = "nifkit:analytics"; // "off" = opted out
+export const ANALYTICS_KEY = "lunder-tools:analytics"; // "off" = opted out
 
 type Props = Record<string, string | number | boolean | undefined>;
 type Mixpanel = { track: (e: string, p?: Props) => void; opt_out_tracking: () => void; register: (p: Props) => void };
@@ -35,7 +36,8 @@ export function analyticsAllowed(): boolean {
   if (isKeyPage(location.pathname)) return false;
   // A private Secret Santa link carries a name after the #, and analytics tools record whole addresses.
   if (location.hash.startsWith("#draw=")) return false;
-  return location.hostname === "nifkit.com" || location.hostname.endsWith(".nifkit.com");
+  const siteHost = new URL(SITE.url).hostname;
+  return location.hostname === siteHost || location.hostname.endsWith(`.${siteHost}`);
 }
 
 /** Send an event to both tools. Safe to call before they load (queued) or when analytics is off (dropped). */
