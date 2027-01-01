@@ -3,7 +3,7 @@ import { SITE } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-/** Web app manifest: lets browsers install Nifkit as an app (works offline through public/sw.js). */
+/** Web app manifest: lets browsers install Lunder Tools as an app (works offline through public/sw.js). */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE.name,
