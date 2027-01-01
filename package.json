@@ -9,7 +9,7 @@
     "start": "npx serve out",
     "lint": "tsc --noEmit",
     "predev": "node scripts/copy-worker.mjs && node scripts/gen-loader.mjs",
-    "prebuild": "node scripts/copy-worker.mjs && node scripts/gen-loader.mjs --strict && node scripts/gen-handoff.mjs && node scripts/gen-og.mjs",
+    "prebuild": "node scripts/copy-worker.mjs && node scripts/gen-loader.mjs --strict && node scripts/gen-handoff.mjs && node scripts/gen-icons.mjs && node scripts/gen-og.mjs",
     "og": "node scripts/gen-og.mjs",
     "icons": "node scripts/gen-icons.mjs",
     "gen": "node scripts/gen-loader.mjs"
