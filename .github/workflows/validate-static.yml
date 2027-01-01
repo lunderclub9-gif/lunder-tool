@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-${{ github.ref }}
+  group: validate-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
