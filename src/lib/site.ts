@@ -5,8 +5,8 @@ import type { IconName } from "./tool-icons/types";
 export const SITE = {
   name: "Lunder Tools",
   url: "https://lunder-tools.pages.dev",
-  // Contact email is intentionally unset until the site owner supplies a working address.
-  mail: null as readonly [string, string, string] | null,
+  // Public business contact for sponsorship and general enquiries.
+  mail: ["contact.lunder.erp", "@", "gmail.com"] as const,
   repo: "https://github.com/lunderclub9-gif/lunder-tool",
   social: [
     { name: "Lunder Tools on GitHub", href: "https://github.com/lunderclub9-gif/lunder-tool", icon: "Github" },
