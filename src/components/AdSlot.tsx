@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AD_CONSENT_EVENT, hasAdConsent } from "@/lib/ad-consent";
 
 type AdSlotProps = {
   /** Placement key used for reporting and future slot configuration. */
@@ -22,10 +23,21 @@ type AdSlotProps = {
 export default function AdSlot({ placement, code, minHeight }: AdSlotProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const snippet = code?.trim() ?? "";
+  const [allowed, setAllowed] = useState(false);
+
+  useEffect(() => {
+    const update = () => setAllowed(hasAdConsent());
+    update();
+    window.addEventListener(AD_CONSENT_EVENT, update);
+    return () => window.removeEventListener(AD_CONSENT_EVENT, update);
+  }, []);
 
   useEffect(() => {
     const mount = mountRef.current;
-    if (!mount || !snippet) return;
+    if (!mount || !snippet || !allowed) {
+      mount?.replaceChildren();
+      return;
+    }
 
     // Never allow a third-party snippet to use document.write against the host page.
     if (/\bdocument\s*\.\s*write(?:ln)?\s*\(/i.test(snippet)) {
@@ -50,9 +62,9 @@ export default function AdSlot({ placement, code, minHeight }: AdSlotProps) {
 
     mount.replaceChildren(template.content);
     return () => mount.replaceChildren();
-  }, [snippet]);
+  }, [snippet, allowed]);
 
-  if (!snippet) return null;
+  if (!snippet || !allowed) return null;
 
   return (
     <aside
