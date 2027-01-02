@@ -54,7 +54,7 @@ The build should be validated in GitHub Actions before connecting production hos
 
 The site includes three optional display-ad placements: one on the home page, one on category pages, and one below the main tool/help content on tool pages. Full-screen editor workspaces are excluded. Ad slots remain absent from the page unless an official Adsterra code snippet is configured.
 
-After Adsterra approves the site and provides the unit codes, configure these build-time variables in Cloudflare Pages:
+After Adsterra approves the site and provides the unit codes, configure these as **GitHub repository Actions variables** (Settings → Secrets and variables → Actions → Variables). The deployment workflow passes them into the static build; do not add them as Cloudflare Pages runtime variables:
 
 - `NEXT_PUBLIC_ADSTERRA_HOME_CODE`
 - `NEXT_PUBLIC_ADSTERRA_CATEGORY_CODE`
