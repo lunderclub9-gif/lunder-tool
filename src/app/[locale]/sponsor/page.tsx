@@ -2,6 +2,7 @@ import { LOCALE_CODES, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { seo } from "@/lib/seo";
 import { SITE } from "@/lib/site";
+import { mailAddress } from "@/lib/mail";
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -78,7 +79,7 @@ export default async function SponsorPage({ params }: P) {
   const { locale } = await params;
   await getMessages(locale as Locale);
   const c = copy[(locale as keyof typeof copy)] ?? copy.en;
-  const email = SITE.mail?.join("");
+  const email = mailAddress();
   return (
     <main className="mx-auto max-w-4xl px-4">
       <section className="pb-10 pt-12 sm:pt-16">
