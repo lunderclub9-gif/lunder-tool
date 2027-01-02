@@ -53,7 +53,7 @@ Production deployment is connected to the repository workflow. Validate changes 
 
 ## Display ads (Adsterra)
 
-The site includes three optional display-ad placements: one on the home page, one on category pages, and one below the main tool/help content on tool pages. Full-screen editor workspaces are excluded. Ad slots remain absent from the page unless an official Adsterra code snippet is configured.
+The site includes three display-ad placements: one on the home page, one on category pages, and one below the main tool/help content on tool pages. Full-screen editor workspaces are excluded. Ad scripts are not loaded until a visitor explicitly allows ads; visitors can reject them or change their choice from the Privacy page. Each unit is visibly labelled in the page language.
 
 After Adsterra approves the site and provides the unit codes, configure these as **GitHub repository Actions variables** (Settings → Secrets and variables → Actions → Variables). The deployment workflow passes them into the static build; do not add them as Cloudflare Pages runtime variables:
 
@@ -61,7 +61,7 @@ After Adsterra approves the site and provides the unit codes, configure these as
 - `NEXT_PUBLIC_ADSTERRA_CATEGORY_CODE`
 - `NEXT_PUBLIC_ADSTERRA_TOOL_CODE`
 
-Use the same **Native Banner** format for all three placements; do not mix classic Banner and Native Banner units of similar size on the same page. Do not enable Popunder, Social Bar, or Smartlink formats for this utility site. Each snippet is inserted in the page body at its placement, with `data-cfasync="false"` on scripts so Cloudflare Rocket Loader does not rewrite them. Use only the exact Native Banner code from the approved publisher dashboard; never paste visitor-provided code. The slots reserve space but do not clip responsive banner content. Leave all variables empty until the publisher account and website are approved.
+Use the same **Native Banner** format for all three placements; do not mix classic Banner and Native Banner units of similar size on the same page. Do not enable Popunder, Social Bar, or Smartlink formats for this utility site. Each snippet is inserted in the page body at its placement, with `data-cfasync="false"` on scripts so Cloudflare Rocket Loader does not rewrite them. Use only the exact Native Banner code from the approved publisher dashboard; never paste visitor-provided code. The slots reserve space but do not clip responsive banner content. The current production build has snippets configured for all three placements. Confirm that each snippet is an approved Native Banner unit for this website before changing it.
 
 ## Repository layout
 
@@ -79,7 +79,7 @@ Use the same **Native Banner** format for all three placements; do not mix class
 
 Many tools process text or files in the visitor's browser. Some tools intentionally contact external services, download large engines or use a visitor-supplied API key; each such tool should explain its network behaviour. Do not claim that every tool is fully offline or never contacts a service without checking its implementation.
 
-The codebase supports optional analytics and Adsterra placements, but their actual activation must be confirmed from the deployment variables and live network behaviour. Before enabling any third-party tracking or advertising, review the privacy page and disclose the services, cookies or identifiers involved. Sponsorship placements must be clearly labelled.
+The production workflow currently configures Adsterra snippets for all three placements. They are loaded only after the visitor explicitly allows ads, and the choice can be withdrawn from the Privacy page. Analytics are not configured in the deployment workflow. Before changing third-party tracking or advertising, review the privacy page and disclose the services, cookies or identifiers involved. Sponsorship placements must be clearly labelled.
 
 ## Upstream attribution and licence
 
