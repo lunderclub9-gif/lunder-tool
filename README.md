@@ -9,12 +9,13 @@ This repository is a modified fork, not the original Nifkit website. The origina
 ## Project status
 
 - Public identity: **Lunder Tools**
-- Planned static site address: [lunder-tools.pages.dev](https://lunder-tools.pages.dev) (the final address may change when hosting is configured).
+- Production hosting: Cloudflare Pages project `lunder-tools`; canonical Pages hostname configured in the site is [lunder-tools.pages.dev](https://lunder-tools.pages.dev). Preview deployment URLs are not the canonical site address.
 - Supported website languages: English (`en`), Arabic (`ar`, right-to-left) and French (`fr`).
 - Front end: Next.js, React and Tailwind CSS.
 - Output: static website in `out/`; no application server is required for the static export.
-- Analytics: disabled by default. No analytics identifiers are configured in this repository.
-- Advertising: no sponsor placements or advertisements are included in this preparation build.
+- Analytics: optional integrations are supported by the code, but they are not considered active unless their deployment identifiers are configured and incoming events are verified.
+- Advertising: three optional Adsterra Native Banner placements are implemented (home, category and tool pages). They render only when the corresponding approved publisher snippets are supplied as GitHub Actions variables; code support alone does not prove that ads are serving.
+- Direct sponsorship: localized English, Arabic and French information is available at `/en/sponsor/`, `/ar/sponsor/` and `/fr/sponsor/`. A verified business email has not yet been supplied, so the enquiry link currently falls back to the project GitHub page.
 
 ## Run locally
 
@@ -48,7 +49,7 @@ The intended host is Cloudflare Pages. The project is designed for a static expo
 - Node.js: 22
 - Environment variable: `LUNDER_BUILD_CPUS=1`
 
-The build should be validated in GitHub Actions before connecting production hosting. Cloudflare account setup and the final `pages.dev` hostname still need to be confirmed.
+Production deployment is connected to the repository workflow. Validate changes in GitHub Actions and review the generated file count before merging; the canonical site hostname is configured in `src/lib/site.ts`.
 
 ## Display ads (Adsterra)
 
@@ -78,7 +79,7 @@ Use the same **Native Banner** format for all three placements; do not mix class
 
 Many tools process text or files in the visitor's browser. Some tools intentionally contact external services, download large engines or use a visitor-supplied API key; each such tool should explain its network behaviour. Do not claim that every tool is fully offline or never contacts a service without checking its implementation.
 
-The current preparation build does not configure analytics or advertisements. Before public launch, review the privacy page against the final hosting, analytics, advertising and feedback configuration.
+The codebase supports optional analytics and Adsterra placements, but their actual activation must be confirmed from the deployment variables and live network behaviour. Before enabling any third-party tracking or advertising, review the privacy page and disclose the services, cookies or identifiers involved. Sponsorship placements must be clearly labelled.
 
 ## Upstream attribution and licence
 
