@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/i18n";
+import { LOCALE_CODES, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/messages";
 import { seo } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -7,7 +7,7 @@ type P = { params: Promise<{ locale: string }> };
 
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return ["en", "ar", "fr"].map((locale) => ({ locale }));
+  return LOCALE_CODES.map((locale) => ({ locale }));
 }
 
 const copy = {
