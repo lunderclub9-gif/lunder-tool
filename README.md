@@ -15,7 +15,7 @@ This repository is a modified fork, not the original Nifkit website. The origina
 - Output: static website in `out/`; no application server is required for the static export.
 - Analytics: optional integrations are supported by the code, but they are not considered active unless their deployment identifiers are configured and incoming events are verified.
 - Advertising: three optional Adsterra Native Banner placements are implemented (home, category and tool pages). They render only when the corresponding approved publisher snippets are supplied as GitHub Actions variables; code support alone does not prove that ads are serving.
-- Direct sponsorship: localized English, Arabic and French information is available at `/en/sponsor/`, `/ar/sponsor/` and `/fr/sponsor/`. A verified business email has not yet been supplied, so the enquiry link currently falls back to the project GitHub page.
+- Direct sponsorship: localized English, Arabic and French information is available at `/en/sponsor/`, `/ar/sponsor/` and `/fr/sponsor/`. Business and sponsorship enquiries use the public contact address `contact.lunder.erp@gmail.com`.
 
 ## Run locally
 
