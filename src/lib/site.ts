@@ -1,7 +1,7 @@
 import type { IconName } from "./tool-icons/types";
 
 // Public identity for this independent, MIT-licensed fork.
-// Update SITE.url when the final Pages domain is confirmed.
+// Canonical production hostname for the existing Cloudflare Pages project.
 export const SITE = {
   name: "Lunder Tools",
   url: "https://lunder-tools.pages.dev",
