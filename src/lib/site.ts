@@ -6,7 +6,7 @@ export const SITE = {
   name: "Lunder Tools",
   url: "https://lunder-tools.pages.dev",
   // Public business contact for sponsorship and general enquiries.
-  mail: ["contact.lunder.erp", "@", "gmail.com"] as const,
+  mail: ["contact.lunder.erp", "gmail", "com"] as const,
   repo: "https://github.com/lunderclub9-gif/lunder-tool",
   social: [
     { name: "Lunder Tools on GitHub", href: "https://github.com/lunderclub9-gif/lunder-tool", icon: "Github" },
