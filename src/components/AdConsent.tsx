@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AD_CONSENT_EVENT, clearAdConsent, hasAdConsent, saveAdConsent, readAdConsent } from "@/lib/ad-consent";
+import { AD_CONSENT_EVENT, clearAdConsent, saveAdConsent, readAdConsent } from "@/lib/ad-consent";
 
 type Locale = "en" | "ar" | "fr";
 const COPY: Record<Locale, { title: string; description: string; accept: string; reject: string; privacy: string; manage: string }> = {
@@ -36,14 +36,14 @@ function localeCopy(locale: string) {
 }
 
 export default function AdConsent({ locale }: { locale: string }) {
-  const [choice, setChoice] = useState<"accepted" | "rejected" | null>(null);
+  const [choice, setChoice] = useState<"loading" | "accepted" | "rejected" | null>("loading");
   useEffect(() => {
     const update = () => setChoice(readAdConsent());
     update();
     window.addEventListener(AD_CONSENT_EVENT, update);
     return () => window.removeEventListener(AD_CONSENT_EVENT, update);
   }, []);
-  if (choice !== null) return null;
+  if (choice === "loading" || choice !== null) return null;
   const c = localeCopy(locale);
   return (
     <aside role="dialog" aria-label={c.title} className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl rounded-2xl border border-border bg-surface p-4 shadow-2xl sm:inset-x-5 sm:bottom-5 sm:p-5">
