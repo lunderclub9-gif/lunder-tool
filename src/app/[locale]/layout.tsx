@@ -23,6 +23,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 
 export const metadata = {
   title: { template: `%s | ${SITE.name}`, default: SITE.name },
+  verification: { google: "lgcLalXgbX9Rh5Ux0am8z_QUSqioD5tfXj-uvnpq8qU" },
   appleWebApp: { capable: true, title: SITE.name, statusBarStyle: "default" as const },
 };
 export const viewport = {
