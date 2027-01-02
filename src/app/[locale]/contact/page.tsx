@@ -27,6 +27,14 @@ export default async function ContactPage({ params }: P) {
       <section className="pb-8 pt-12 sm:pt-16">
         <h1 className="text-[30px] font-semibold leading-9 tracking-tight text-text-primary sm:text-[36px] sm:leading-[44px]">{u.contactTitle}</h1>
         <p className="mt-3 max-w-2xl text-[16px] leading-7 text-text-secondary">{u.contactDesc}</p>
+        {SITE.mail ? (
+          <a
+            href={`mailto:${SITE.mail.join("")}?subject=${encodeURIComponent("Lunder Tools enquiry")}`}
+            className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-brand-primary px-5 text-[14px] font-semibold text-white shadow-xs transition-opacity hover:opacity-90 focus-visible:shadow-focus focus-visible:outline-none"
+          >
+            {SITE.mail.join("")}
+          </a>
+        ) : null}
         <a
           href={SITE.repo}
           target="_blank"
